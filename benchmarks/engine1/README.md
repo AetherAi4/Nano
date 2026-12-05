@@ -8,6 +8,8 @@ python -m benchmarks.engine1.replay --split heldout --output engine1-trace.json
 
 The trace includes the fixed configuration, catalog and split digests, versioned checkpoints, every ordering delivered to the consumer, executed IDs, public decisions, replayed-watchdog receipt digests, rank changes and paired case-and-seed outcomes. CPU and elapsed time are observations from the replay host. A first solve of `null` is a miss. Timeouts stay in the denominator. The [preregistration](PREREG.md) defines the primary budget and adoption gate.
 
+See the [recorded results and paired first solves](RESULTS.md).
+
 ## Code and ownership
 
 | Component | Pinned source and entry point |

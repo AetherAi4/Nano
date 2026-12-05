@@ -1,7 +1,13 @@
 from dataclasses import replace
 import json
+from pathlib import Path
+import sys
 
 import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from benchmarks.engine1.executor import candidate_document, catalog, compile_candidate, examine
 from benchmarks.engine1.fixtures import OBSERVE, PAUSE, load_split, scenarios
