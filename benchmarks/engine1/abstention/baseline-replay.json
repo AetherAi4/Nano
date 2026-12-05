@@ -1,0 +1,84 @@
+{
+  "source_pin": "46f871eab6ea0724d61cf2d990bb80b2b4eaa229",
+  "source_sha256": {
+    "executor.py": "sha256:2e5e277fab8367d51aa5166685560426c6c87b4b7a8e8a7b5eca17bd906e5e82",
+    "fixtures.py": "sha256:eaf7d79e0451482239f1f7cecbded090bfdc9875e42feee2c7d1b3381bc49bdd",
+    "matched_analysis.py": "sha256:fc660b7cd0d4cfd52c3d9373a980e1e08303f1d92b7116b9243311ef1e5fe947",
+    "matched_baseline.py": "sha256:0d67cee6cb66704adcdf991f68aae78486ef1c9f6f2950a23b4eeb3fcd70f2e6",
+    "matched_fixtures.py": "sha256:5f76b9c9b27b11c5484adf6db73dc2c20a1c022bc91520cbb0faa6d094ab8faf",
+    "matched_policy.py": "sha256:c66b222c90cb3815d442c0cc01c1d0cc4493c3136d7f7615bd405c113c4c45d1",
+    "matched_replay.py": "sha256:9396d19a803b49d2b74946ea0772c62b091f7e9e352b7982397916a9ceb6dd90",
+    "model.py": "sha256:e9a2ffc1102398dd5229f19d1544a1d2f686af39abd2183827a7aae43ba8e7e9",
+    "policy.py": "sha256:0f858e121094d37b81bc331f90d95c4fc491c5c17022f121ef2bb3d5f5821402",
+    "replay.py": "sha256:0e8bea17d8eff5c15e505eaed3f7f2b07c3167313568a870df9766c18bec5f94"
+  },
+  "trace_sha256": "09b5d09ea11c414e6449f30e32621c85958bb77e18e5244d93827011c60c17a9",
+  "archive_sha256": "sha256:1c89f0df738721fd5a00861220a740a84d31589c2d5ed99f2c416bd463c570d7",
+  "rows": 4608,
+  "scored_rows": 4187,
+  "reference_rows": 421,
+  "arms": {
+    "R0": {
+      "pairs": 192,
+      "solves": [
+        18,
+        36,
+        66,
+        96
+      ],
+      "capped_mean": 3.875
+    },
+    "R1": {
+      "pairs": 192,
+      "solves": [
+        18,
+        40,
+        59,
+        79
+      ],
+      "capped_mean": 3.9791666666666665
+    },
+    "H0": {
+      "pairs": 192,
+      "solves": [
+        0,
+        0,
+        0,
+        48
+      ],
+      "capped_mean": 4.75
+    },
+    "H1": {
+      "pairs": 192,
+      "solves": [
+        0,
+        24,
+        40,
+        56
+      ],
+      "capped_mean": 4.375
+    },
+    "R1_NEUTRAL": {
+      "pairs": 192,
+      "solves": [
+        18,
+        36,
+        66,
+        90
+      ],
+      "capped_mean": 3.90625
+    },
+    "H1_NEUTRAL": {
+      "pairs": 192,
+      "solves": [
+        0,
+        0,
+        0,
+        48
+      ],
+      "capped_mean": 4.75
+    }
+  },
+  "replay": "python -m benchmarks.engine1.abstention_audit OUTPUT",
+  "audit_scope": "R1 latest update against identical previous history, remaining IDs and exploration. Outcomes compare immediate verification only using scored executions in the same case/seed. Unknown when the alternative was unobserved."
+}
