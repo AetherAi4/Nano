@@ -1,0 +1,79 @@
+{
+  "budget": {
+    "miss_penalty": 5,
+    "process_cpu_ns": 250000000,
+    "trials": 4
+  },
+  "budget_digest": "sha256:d3e88c5596d9572b24da9876c3fbee006c4b6ea20724bdd2c01030bffcb6ec0a",
+  "catalog_digest": "sha256:2dc69c275adbbefc9bafd4f7ad6931d5df346c48beef3e00968abe7756559ce9",
+  "heuristic_arm_mismatches": [],
+  "heuristic_arm_pairs_checked": 120,
+  "heuristic_arm_slates_checked": 480,
+  "mismatch": false,
+  "nano_commit": "9e7101d1473e57f45cf2110965cbb82d1c78ceb8",
+  "nano_pr": "https://github.com/AetherAi4/Nano/pull/118",
+  "original_arm_results": {
+    "adaptive": {
+      "capped_mean_trials": 4.25,
+      "cpu_timeouts": 0,
+      "misses": 35,
+      "policy_cpu_ns": 0,
+      "policy_wall_ns": 7053800,
+      "rows": 60,
+      "total_cpu_ns": 4390625000,
+      "total_wall_ns": 4361499600,
+      "verified_by_trial": [
+        0,
+        5,
+        15,
+        25
+      ]
+    },
+    "static": {
+      "capped_mean_trials": 4.833333333333333,
+      "cpu_timeouts": 0,
+      "misses": 50,
+      "policy_cpu_ns": 15625000,
+      "policy_wall_ns": 7085700,
+      "rows": 60,
+      "total_cpu_ns": 4031250000,
+      "total_wall_ns": 4051724800,
+      "verified_by_trial": [
+        0,
+        0,
+        0,
+        10
+      ]
+    },
+    "uniform": {
+      "capped_mean_trials": 4.033333333333333,
+      "cpu_timeouts": 0,
+      "misses": 36,
+      "policy_cpu_ns": 0,
+      "policy_wall_ns": 2886800,
+      "rows": 60,
+      "total_cpu_ns": 4859375000,
+      "total_wall_ns": 4971974300,
+      "verified_by_trial": [
+        6,
+        10,
+        18,
+        24
+      ]
+    }
+  },
+  "original_replay_command": "python -m benchmarks.engine1.replay --split heldout --output engine1-trace.json",
+  "raw_trace_digests": {
+    "archived_gzip": "sha256:216796c6df8d7fee2a72ab56ba94ecc4b155d5b69ba92ffd65d1d286d6b2d837",
+    "original": "sha256:5daefe9951fd036188f03170013c5372e2b729d26cda9d5ff089c29a87e2f6f1",
+    "refactored": "sha256:47b440d6cb2c32580ecd29c61c3d7e1f5ee8fcea9b38c60bdb748703308ee20d"
+  },
+  "split_digest": "sha256:0aaea4d077d4fd580af47febb59e5f0fbb1855e77bcf7cfb0330d638508c00a2",
+  "stable_trace_digests": {
+    "archived": "sha256:e2eeb5a90aa029d3965b7bc08e83201c6b144a7d2da847431461b8ced3103a5c",
+    "original": "sha256:e2eeb5a90aa029d3965b7bc08e83201c6b144a7d2da847431461b8ced3103a5c",
+    "refactored": "sha256:e2eeb5a90aa029d3965b7bc08e83201c6b144a7d2da847431461b8ced3103a5c"
+  },
+  "stable_trace_excludes": "CPU and wall timing, including remaining process CPU by trial",
+  "verifier_source_sha256": "sha256:2e5e277fab8367d51aa5166685560426c6c87b4b7a8e8a7b5eca17bd906e5e82"
+}
