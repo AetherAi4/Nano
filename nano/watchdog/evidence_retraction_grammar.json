@@ -1,0 +1,46 @@
+{
+  "schema": "nano.synthesis-grammar/v1",
+  "id": "evidence_retraction",
+  "max_nodes": 14,
+  "result": [
+    "active",
+    "withdrawn",
+    "indeterminate"
+  ],
+  "predicates": [
+    "arrived",
+    "fresh",
+    "generation_equal",
+    "healthy",
+    "newer",
+    "origin_equal",
+    "target_equal",
+    "target_scope"
+  ],
+  "truth": [
+    false,
+    true,
+    null
+  ],
+  "fault_ready": [
+    false,
+    true
+  ],
+  "expressions": [
+    "Verdict",
+    "triage(and(sorted unique predicate subset), false:Verdict, true:Verdict, unknown:Verdict, fault_ready:Guard)"
+  ],
+  "guard": [
+    "always",
+    "fault_ready"
+  ],
+  "branch_rule": "A triage expression assigns three distinct verdict constants to its three branches. fault_ready guard returns indeterminate when false.",
+  "and_rule": "False takes precedence over unknown, then true. Empty conjunction is true.",
+  "cost_order": [
+    "AST node count ascending",
+    "canonical ASCII JSON ascending"
+  ],
+  "cost": "A literal costs 1. Triage costs 5 plus selected predicates plus 1 for fault_ready. Triage, conjunction and the three result leaves each cost 1. Always is implicit.",
+  "canonicalization": "Exact keys, canonical ASCII JSON with sorted keys and no whitespace. Sort predicate names and remove repeated names by idempotence. No other rewrites. Predicate permutations and repetition are represented once by subset construction.",
+  "qualification": "Rectangular abstract domain fault_ready × truth^8 for semantic equivalence. Synthetic raw timelines independently scored by R4D for acceptance. Full-domain equivalence never substitutes for a failing or hidden timeline."
+}

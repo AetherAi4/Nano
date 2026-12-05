@@ -79,4 +79,5 @@ nano = [
   "quantum/fixtures/*.json",
   "project/fixtures/*.json",
   "project/schemas/*.json",
+  "watchdog/*.json",
 ]
