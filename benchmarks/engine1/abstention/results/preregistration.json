@@ -1,0 +1,50 @@
+{
+  "pre_score_commit": "b613d55054d50114e27d9c82658f422bf5ec8924",
+  "parent": "46f871eab6ea0724d61cf2d990bb80b2b4eaa229",
+  "runtime": "3.13.5",
+  "arms": [
+    "R0",
+    "R1",
+    "N",
+    "A"
+  ],
+  "seeds": [
+    1009,
+    1013,
+    1019,
+    1021,
+    1031,
+    1033,
+    1039,
+    1049
+  ],
+  "cases": 16,
+  "pairs": 128,
+  "lineages": 8,
+  "cohort_digest": "sha256:6e59bd3f091f03e485a026103694f62514f0a825b9efc8c35beb1be896a7a1f4",
+  "lineage_digest": "sha256:120280e986a6fe52344521280b64f7390cad81069fc7e5398d2c1a4d87f4a5e3",
+  "case_author": "Codex",
+  "answers_retained_by": "Codex evaluator module, same author, source-inspectable. Only completed public feedback enters the policy.",
+  "lineage_scope": "Eight focal interactions. Shared verifier and synthetic projection limit generalization.",
+  "catalog_digest": "sha256:2dc69c275adbbefc9bafd4f7ad6931d5df346c48beef3e00968abe7756559ce9",
+  "verifier": "sha256:2e5e277fab8367d51aa5166685560426c6c87b4b7a8e8a7b5eca17bd906e5e82",
+  "sources": {
+    "abstention_policy.py": "sha256:36df5ff6b6c65678342cdf590365216b9ac265589d72e1a232faf27c9a4afd2c",
+    "abstention_cases.py": "sha256:a89d68004914ab8e3cb983c827b7576489a56e28765bc97e4ddff9334b26d0d3",
+    "abstention_replay.py": "sha256:d3a350cbd143a03fefe45267e81c36f4a8248aa2b4fb47355687c5770add3eef",
+    "matched_analysis.py": "sha256:fc660b7cd0d4cfd52c3d9373a980e1e08303f1d92b7116b9243311ef1e5fe947",
+    "policy.py": "sha256:0f858e121094d37b81bc331f90d95c4fc491c5c17022f121ef2bb3d5f5821402",
+    "replay.py": "sha256:0e8bea17d8eff5c15e505eaed3f7f2b07c3167313568a870df9766c18bec5f94"
+  },
+  "trials": 4,
+  "cpu_ns": 250000000,
+  "miss_penalty": 5,
+  "timing": "Process time includes initialization, ranking and verification. Timeout if elapsed >= cap, even for a returned solve.",
+  "rule": "On the latest completed unverified public match, discard that update permanently and use neutral order on current remaining IDs for this step, including trial-four exploration. On mismatch apply all retained mismatches.",
+  "primary": "R0 minus A mean capped attempts",
+  "practical_target": 0.5,
+  "adoption": "Gain >= 0.50, lower 95% bound > 0, four-trial solve-rate lower 95% bound >= 0 against R0, and lower gain bound > 0 against N.",
+  "repair": "A versus R1 lower gain bound > 0 and four-trial solve rate point change >= 0. Otherwise unestablished.",
+  "uncertainty": "Paired whole-lineage percentile bootstrap, 20000 draws, seed 731121. Zero-based indices 500 and 19499. All siblings and seeds retained together.",
+  "model": "No model inference in this experiment."
+}

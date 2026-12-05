@@ -1,0 +1,11 @@
+{
+  "source_pin": "b613d55054d50114e27d9c82658f422bf5ec8924",
+  "predicate": "Latest feedback from a completed unverified trial has public_match=true. Scoring stops on verification.",
+  "inputs": ["candidate_id", "public_match", "receipt_digest"],
+  "receipt": "public_feedback_ref identifies the public watchdog receipt. The separate public_match bit is carried in public_feedback.",
+  "reason_codes": {"INITIAL":"ABSTAIN before first trial", "CONTROL":"ABSTAIN for R0 or N", "MATCH_UNVERIFIED":"ABSTAIN for A", "FAMILY_UPDATE":"APPLY_UPDATE for R1 or A"},
+  "behavior": "Discard each weak update permanently. Rank from neutral positions on that step, including scheduled exploration on trial four. Retain past applied mismatches for later APPLY_UPDATE steps.",
+  "order_digests": "Canonical ordered IDs before and after feedback, before exploration. selected_id follows exploration.",
+  "tests": ["test_public_replay_matches_reference", "test_mixed_history_abstains_on_exploration"],
+  "retained_trace_check": {"eligible_A_decisions":340,"neutral_orders_verified":206,"extra_candidate_trials":0}
+}
