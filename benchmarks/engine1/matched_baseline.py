@@ -5,10 +5,8 @@ from hashlib import sha256
 from pathlib import Path
 
 from .executor import catalog
-from .fixtures import load_split
 from .matched_policy import matched_policy
-from .policy import digest
-from .replay import run_orderer
+from .policy import Budget, Feedback, digest
 
 BASE = "9e7101d1473e57f45cf2110965cbb82d1c78ceb8"
 REPLAY = "python -m benchmarks.engine1.replay --split heldout --output engine1-trace.json"
@@ -43,16 +41,26 @@ def baseline_report(refactored_path, original_path):
     archived = read_archived()
     original = json.loads(original_path.read_text(encoding="ascii"))
     replayed = json.loads(refactored_path.read_text(encoding="ascii"))
-    old_runs = {(run["case"], run["seed"], run["policy"]): run
-                for run in archived["deterministic"]["runs"]}
     artifacts, features = catalog()
     mismatches = []
-    for case in load_split("heldout"):
-        for seed in archived["configuration"]["seeds"]:
-            for arm, legacy in (("H0", "static"), ("H1", "adaptive")):
-                run = run_orderer(case, artifacts, matched_policy(arm, seed, features), arm, seed)
-                if digest(stable_trials(run)) != digest(stable_trials(old_runs[case.name, seed, legacy])):
-                    mismatches.append({"case": case.name, "seed": seed, "arm": arm})
+    legacy_arms = {"static": "H0", "adaptive": "H1"}
+    checked_runs = checked_slates = 0
+    for run in archived["deterministic"]["runs"]:
+        arm = legacy_arms.get(run["policy"])
+        if arm is None:
+            continue
+        checked_runs += 1
+        orderer = matched_policy(arm, run["seed"], features)
+        remaining, history = tuple(sorted(artifacts)), []
+        for row in run["trials"]:
+            checked_slates += 1
+            slate = orderer.order(run["checkpoint"], remaining, tuple(history), Budget(**row["remaining_budget"]))
+            if list(slate) != row["ordering"] or digest(orderer.diagnostics) != digest(row["energy"]):
+                mismatches.append({"case": run["case"], "seed": run["seed"], "arm": arm, "trial": row["trial"]})
+                break
+            if row["status"] == "completed":
+                history.append(Feedback(row["selected"], row["result"]["public_match"]))
+            remaining = tuple(key for key in remaining if key != row["selected"])
     stable = {kind: digest(stable_report(report)) for kind, report in
               (("archived", archived), ("original", original), ("refactored", replayed))}
     return {"nano_pr": "https://github.com/AetherAi4/Nano/pull/118", "nano_commit": BASE,
@@ -67,5 +75,6 @@ def baseline_report(refactored_path, original_path):
             "stable_trace_digests": stable,
             "stable_trace_excludes": "CPU and wall timing, including remaining process CPU by trial",
             "original_arm_results": original["deterministic"]["summary"],
-            "heuristic_arm_pairs_checked": 120, "heuristic_arm_mismatches": mismatches,
+            "heuristic_arm_pairs_checked": checked_runs, "heuristic_arm_slates_checked": checked_slates,
+            "heuristic_arm_mismatches": mismatches,
             "mismatch": len(set(stable.values())) != 1 or bool(mismatches)}
