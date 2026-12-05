@@ -66,7 +66,7 @@
   },
   "miss_penalty": 5,
   "model": "Optional exact deterministic slate replay via the pinned bridge after deterministic scoring, with approved allocation, calls, tokens and actual IDs. No model feedback reordering.",
-  "pre_score_commit": null,
+  "pre_score_commit": "e6c1226f3f4e3eae0983ad8e0930ebd307119bd3",
   "primary_contrast": "mean paired R0 capped attempts minus R1 capped attempts (positive favors R1)",
   "process_cpu_ns": 250000000,
   "ranker": {
