@@ -89,6 +89,31 @@ class RandomOrderer:
         return tuple(shuffled)
 
 
+def family_offsets(features, feedback):
+    offsets: dict[str, int] = {}
+    for item in feedback:
+        family = features[item.candidate_id].family
+        offsets[family] = offsets.get(family, 0) + (-UPDATE if item.public_match else UPDATE)
+    return offsets
+
+
+def rank_energy(features, raw, feedback, budget, *, explore):
+    offsets = family_offsets(features, feedback)
+    costs = {key: features[key].estimated_cost for key in raw}
+    static = tuple(sorted(raw, key=lambda key: (raw[key], costs[key], key)))
+    score = {key: energy + offsets.get(features[key].family, 0) for key, energy in raw.items()}
+    ranked = tuple(sorted(raw, key=lambda key: (score[key], costs[key], key)))
+    trial_number = TRIALS - budget.trials + 1
+    explored = None
+    if explore and trial_number % EXPLORE_EVERY == 0 and len(static) > 1:
+        low_ranked = static[len(static) // 2:]
+        explored = next(key for key in ranked if key in low_ranked)
+        ranked = (explored, *(key for key in ranked if key != explored))
+    return ranked, {"direction": "minimize", "raw_energy": raw, "estimated_guard_cost": costs,
+                    "family_offsets": offsets, "adjusted_energy": score, "static_order": static,
+                    "explored": explored}
+
+
 class EnergyOrderer:
     def __init__(self, features: dict[str, Features], *, adaptive: bool):
         self.features = features
@@ -105,25 +130,6 @@ class EnergyOrderer:
                - int(aggregate_only and "SCOPED" in self.features[key].guards)
                - int(mismatched and "TARGET" in self.features[key].guards)
                for key in remaining}
-        offsets: dict[str, int] = {}
-        if self.adaptive:
-            for item in feedback:
-                family = self.features[item.candidate_id].family
-                offsets[family] = offsets.get(family, 0) + (-UPDATE if item.public_match else UPDATE)
-
-        def cost(key):
-            return self.features[key].estimated_cost
-
-        static = tuple(sorted(remaining, key=lambda key: (raw[key], cost(key), key)))
-        score = {key: energy + offsets.get(self.features[key].family, 0) for key, energy in raw.items()}
-        ranked = tuple(sorted(remaining, key=lambda key: (score[key], cost(key), key)))
-        trial_number = TRIALS - budget.trials + 1
-        explored = None
-        if self.adaptive and trial_number % EXPLORE_EVERY == 0 and len(static) > 1:
-            low_ranked = static[len(static) // 2:]
-            explored = next(key for key in ranked if key in low_ranked)
-            ranked = (explored, *(key for key in ranked if key != explored))
-        self.diagnostics = {"direction": "minimize", "raw_energy": raw, "estimated_guard_cost":
-                            {key: cost(key) for key in remaining}, "family_offsets": offsets,
-                            "adjusted_energy": score, "static_order": static, "explored": explored}
+        ranked, self.diagnostics = rank_energy(self.features, raw, feedback if self.adaptive else (),
+                                               budget, explore=self.adaptive)
         return ranked

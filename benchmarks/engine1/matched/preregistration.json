@@ -1,0 +1,135 @@
+{
+  "acceptance_threshold": {
+    "adopt": "R1/R0 point gain >= 0.50 and its lower 95% bound > 0; R1/R1_NEUTRAL lower 95% bound > 0; four-trial solves >= every comparison arm (R0, H0, H1, R1_NEUTRAL); and point capped-attempt gains >= 0 versus H0 and H1.",
+    "inconclusive": "Otherwise; retain opt-in default. Report solve-rate intervals separately.",
+    "keep_opt_in": "Primary upper bound < 0.50, feedback-only upper bound <= 0, four-trial solve regression, or slower than either heuristic arm.",
+    "positive_feedback": "R1/R1_NEUTRAL lower 95% gain bound > 0 on this consumer."
+  },
+  "answers_retained_by": "Codex evaluator fixture module, outside the orderer inputs. Same author as implementation; source-inspectable and no independent blind custody.",
+  "baseline_merge": "9e7101d1473e57f45cf2110965cbb82d1c78ceb8",
+  "case_author": "Codex (this experiment)",
+  "catalog_digest": "sha256:2dc69c275adbbefc9bafd4f7ad6931d5df346c48beef3e00968abe7756559ce9",
+  "family_split": {
+    "basis": "Fresh sequence-based focal families over the same defensive projection and contracts. No #118 case reused; cluster related receiver, origin and source families together.",
+    "development_digests": {
+      "dev": "sha256:f0e41fd714063a109869a6467651223f3a2cfbc9cc1a610a30df434bb383a128",
+      "heldout": "sha256:0aaea4d077d4fd580af47febb59e5f0fbb1855e77bcf7cfb0330d638508c00a2"
+    },
+    "development_lineages": [
+      "bound-publisher",
+      "direct-publisher",
+      "epoch-rollover",
+      "first-pair",
+      "forwarded-evidence",
+      "missing-readout",
+      "receiver-cutoff",
+      "second-pair"
+    ],
+    "holdout_case_ids": [
+      "fresh-then-foreign-subject/1",
+      "fresh-then-foreign-subject/2",
+      "aggregate-supersession/1",
+      "aggregate-supersession/2",
+      "pending-correction/1",
+      "pending-correction/2",
+      "reassertion-after-withdrawal/1",
+      "reassertion-after-withdrawal/2",
+      "origin-field-lost-then-restored/1",
+      "origin-field-lost-then-restored/2",
+      "source-field-lost-then-restored/1",
+      "source-field-lost-then-restored/2",
+      "generation-regression-after-valid/1",
+      "generation-regression-after-valid/2",
+      "arrival-order-disagrees-with-observation/1",
+      "arrival-order-disagrees-with-observation/2",
+      "fresh-relay-after-stale-direct/1",
+      "fresh-relay-after-stale-direct/2",
+      "recovery-precedes-newly-arrived-fault/1",
+      "recovery-precedes-newly-arrived-fault/2",
+      "same-source-origin-switch/1",
+      "same-source-origin-switch/2",
+      "forwarder-changes-between-reports/1",
+      "forwarder-changes-between-reports/2"
+    ],
+    "holdout_lineage_case_counts": {
+      "aggregate-supersession": 2,
+      "forwarder-chain": 4,
+      "fresh-then-foreign-subject": 2,
+      "generation-regression-after-valid": 2,
+      "provenance-chain": 6,
+      "reassertion-after-withdrawal": 2,
+      "receiver-timing": 4,
+      "recovery-precedes-newly-arrived-fault": 2
+    },
+    "new_split": "matched-sequential-advisories/v1",
+    "new_split_digest": "sha256:bea1e4c467b7140488e2de55095aaf674113be35a0b0be5a2bc1e5ee825da3dd"
+  },
+  "miss_penalty": 5,
+  "model": "Optional exact deterministic slate replay via the pinned bridge after deterministic scoring, with approved allocation, calls, tokens and actual IDs. No model feedback reordering.",
+  "pre_score_commit": "e6c1226f3f4e3eae0983ad8e0930ebd307119bd3",
+  "primary_contrast": "mean paired R0 capped attempts minus R1 capped attempts (positive favors R1)",
+  "process_cpu_ns": 250000000,
+  "ranker": {
+    "exploration": "best remaining adjusted rank in lower half of remaining initial rank",
+    "exploration_rng": null,
+    "explore_every": 4,
+    "family_update_on_public_match": -3,
+    "family_update_on_public_mismatch": 3,
+    "first_position": 0,
+    "initial_random_position_units": 1,
+    "tie_break": [
+      "adjusted energy",
+      "estimated guard cost",
+      "canonical candidate ID"
+    ],
+    "tie_break_rng": null
+  },
+  "runtime": "CPython 3.13.5",
+  "sample_size": {
+    "cases": 24,
+    "lineages": 8,
+    "pairs": 192,
+    "seeds_per_case": 8
+  },
+  "schema": "nano.engine1.matched-preregistration/v1",
+  "secondary_contrasts": [
+    "R1/H0",
+    "R1/H1",
+    "R1/R1_NEUTRAL",
+    "R1_NEUTRAL/R0",
+    "H1/H1_NEUTRAL"
+  ],
+  "seeds": [
+    101,
+    211,
+    307,
+    419,
+    523,
+    631,
+    743,
+    857
+  ],
+  "source_sha256": {
+    "executor.py": "sha256:2e5e277fab8367d51aa5166685560426c6c87b4b7a8e8a7b5eca17bd906e5e82",
+    "fixtures.py": "sha256:eaf7d79e0451482239f1f7cecbded090bfdc9875e42feee2c7d1b3381bc49bdd",
+    "matched_analysis.py": "sha256:fc660b7cd0d4cfd52c3d9373a980e1e08303f1d92b7116b9243311ef1e5fe947",
+    "matched_baseline.py": "sha256:0d67cee6cb66704adcdf991f68aae78486ef1c9f6f2950a23b4eeb3fcd70f2e6",
+    "matched_fixtures.py": "sha256:5f76b9c9b27b11c5484adf6db73dc2c20a1c022bc91520cbb0faa6d094ab8faf",
+    "matched_policy.py": "sha256:c66b222c90cb3815d442c0cc01c1d0cc4493c3136d7f7615bd405c113c4c45d1",
+    "matched_replay.py": "sha256:9396d19a803b49d2b74946ea0772c62b091f7e9e352b7982397916a9ceb6dd90",
+    "model.py": "sha256:e9a2ffc1102398dd5229f19d1544a1d2f686af39abd2183827a7aae43ba8e7e9",
+    "policy.py": "sha256:0f858e121094d37b81bc331f90d95c4fc491c5c17022f121ef2bb3d5f5821402",
+    "replay.py": "sha256:0e8bea17d8eff5c15e505eaed3f7f2b07c3167313568a870df9766c18bec5f94"
+  },
+  "timing": "Reuse #118 process_time_ns accounting including reranking. Report wall separately. Only time and outcomes through first verified solve count; reference slates may continue.",
+  "trials": 4,
+  "uncertainty": {
+    "draws": 20000,
+    "endpoints": "sorted draw indices 499 and 19499 (zero-based)",
+    "interval": 0.95,
+    "method": "paired lineage-cluster percentile bootstrap; resample entire lineages with replacement and recompute the mean across all sampled case/seed pairs",
+    "missing": "timeouts and unverified arms count as misses with capped value five",
+    "seed": 731121
+  },
+  "verifier_sha256": "sha256:2e5e277fab8367d51aa5166685560426c6c87b4b7a8e8a7b5eca17bd906e5e82"
+}

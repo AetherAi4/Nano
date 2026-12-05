@@ -105,7 +105,7 @@ class ModelConsumer:
                 "output_tokens": usage[0][1], "inference_wall_ns": elapsed, "calls": 1}
 
 
-def model_replay(model, cases, references, artifacts, features):
+def model_replay(model, cases, references, artifacts, features, *, report=None):
     from .replay import attempt, compare, summarize
 
     by_case = {case.name: case for case in cases}
@@ -152,6 +152,9 @@ def model_replay(model, cases, references, artifacts, features):
                      "cpu_ns": process_time_ns() - cpu + policy_cpu, "wall_ns": perf_counter_ns() - wall})
     usage = {key: sum(row[key] for run in runs for row in run["trials"])
              for key in ("calls", "input_tokens", "output_tokens", "inference_wall_ns")}
-    summary = summarize(runs)
-    return {"status": "ran", "configuration": model.metadata, **usage, "runs": runs,
-            "summary": summary, "comparison": compare(summary)}
+    if report is None:
+        summary = summarize(runs)
+        analysis = {"summary": summary, "comparison": compare(summary)}
+    else:
+        analysis = report(runs)
+    return {"status": "ran", "configuration": model.metadata, **usage, "runs": runs, **analysis}

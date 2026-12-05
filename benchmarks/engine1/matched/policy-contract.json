@@ -1,0 +1,223 @@
+{
+  "analysis": {
+    "contrasts": {
+      "H1/H1_NEUTRAL": {
+        "gain": 0.375,
+        "gain_ci95": [
+          -0.125,
+          0.9230769230769231
+        ],
+        "solve_delta_ci95": [
+          -0.25,
+          0.3076923076923077
+        ],
+        "solve_rate_delta": 0.041666666666666664
+      },
+      "R1/H0": {
+        "gain": 0.7708333333333334,
+        "gain_ci95": [
+          0.40625,
+          1.0625
+        ],
+        "solve_delta_ci95": [
+          -0.17857142857142858,
+          0.4270833333333333
+        ],
+        "solve_rate_delta": 0.16145833333333334
+      },
+      "R1/H1": {
+        "gain": 0.3958333333333333,
+        "gain_ci95": [
+          -0.04375,
+          0.79375
+        ],
+        "solve_delta_ci95": [
+          -0.0375,
+          0.26875
+        ],
+        "solve_rate_delta": 0.11979166666666667
+      },
+      "R1/R0": {
+        "gain": -0.10416666666666667,
+        "gain_ci95": [
+          -0.2644230769230769,
+          0.11931818181818182
+        ],
+        "solve_delta_ci95": [
+          -0.16544117647058823,
+          0.05
+        ],
+        "solve_rate_delta": -0.08854166666666667
+      },
+      "R1/R1_NEUTRAL": {
+        "gain": -0.07291666666666667,
+        "gain_ci95": [
+          -0.30113636363636365,
+          0.18125
+        ],
+        "solve_delta_ci95": [
+          -0.18269230769230768,
+          0.09722222222222222
+        ],
+        "solve_rate_delta": -0.057291666666666664
+      },
+      "R1_NEUTRAL/R0": {
+        "gain": -0.03125,
+        "gain_ci95": [
+          -0.10294117647058823,
+          0.08333333333333333
+        ],
+        "solve_delta_ci95": [
+          -0.10294117647058823,
+          0.08333333333333333
+        ],
+        "solve_rate_delta": -0.03125
+      }
+    },
+    "no_four_trial_solve_regression": false,
+    "no_slowdown_vs_heuristic_arms": true,
+    "positive_feedback": false,
+    "verdict": "keep opt-in"
+  },
+  "arm_contract": {
+    "H0": "follow #118 static heuristic",
+    "H1": "#118 adaptive",
+    "R0": "follow seeded permutation",
+    "R1": "permutation plus update/exploration"
+  },
+  "model": {
+    "calls": 0,
+    "configuration": {
+      "batch": 1,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "consumer_revision": "6572626ee9f8517f0679016defadff0e9ec31a85",
+      "do_sample": false,
+      "dtype": "bfloat16",
+      "max_new_tokens": 96,
+      "shots": 0
+    },
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reason": "No approved pinned Model 1 allocation was supplied.",
+    "status": "unavailable"
+  },
+  "neutral_feedback": {
+    "checks": {
+      "H1_NEUTRAL": {
+        "matched_first_choices": 192,
+        "matched_initial_slates": 192,
+        "neutral_checked_slates_before_exploration": 576,
+        "neutral_trial_four_comparable": 192,
+        "neutral_trial_four_selection_changes": 192
+      },
+      "R1_NEUTRAL": {
+        "matched_first_choices": 192,
+        "matched_initial_slates": 192,
+        "neutral_checked_slates_before_exploration": 576,
+        "neutral_trial_four_comparable": 192,
+        "neutral_trial_four_selection_changes": 192
+      }
+    },
+    "definition": "suppress all feedback at the ranker with the same initialization and exploration schedule"
+  },
+  "platform": "Windows-10-10.0.19045-SP0",
+  "pre_score_commit": "e6c1226f3f4e3eae0983ad8e0930ebd307119bd3",
+  "reference_clock_resolution_ns": 100,
+  "rng": {
+    "exploration": "deterministic #118 trial-four schedule; no random draws",
+    "initialization": "fresh CPython Random(case/seed pairing uses same integer seed) shuffles sorted candidate IDs once per random arm",
+    "tie_breaking": "deterministic guard cost and candidate ID; no random draws"
+  },
+  "runtime": "3.13.5",
+  "schema": "nano.engine1.matched-policy/v1",
+  "score": "start at persistent zero-based permutation position (R) or #118 energy (H); sum -3 for public match and +3 for mismatch in the tried template family on each completed unverified trial; minimize energy, guard cost, then candidate ID.",
+  "summary": {
+    "H0": {
+      "capped_mean": 4.75,
+      "cpu_ns": 12750000000,
+      "misses": 144,
+      "rows": 192,
+      "solves": [
+        0,
+        0,
+        0,
+        48
+      ],
+      "timeouts": 0,
+      "wall_ns": 12741800300
+    },
+    "H1": {
+      "capped_mean": 4.375,
+      "cpu_ns": 13437500000,
+      "misses": 136,
+      "rows": 192,
+      "solves": [
+        0,
+        24,
+        40,
+        56
+      ],
+      "timeouts": 0,
+      "wall_ns": 13431078200
+    },
+    "H1_NEUTRAL": {
+      "capped_mean": 4.75,
+      "cpu_ns": 13562500000,
+      "misses": 144,
+      "rows": 192,
+      "solves": [
+        0,
+        0,
+        0,
+        48
+      ],
+      "timeouts": 0,
+      "wall_ns": 13825741300
+    },
+    "R0": {
+      "capped_mean": 3.875,
+      "cpu_ns": 16546875000,
+      "misses": 96,
+      "rows": 192,
+      "solves": [
+        18,
+        36,
+        66,
+        96
+      ],
+      "timeouts": 0,
+      "wall_ns": 16561157300
+    },
+    "R1": {
+      "capped_mean": 3.9791666666666665,
+      "cpu_ns": 15578125000,
+      "misses": 113,
+      "rows": 192,
+      "solves": [
+        18,
+        40,
+        59,
+        79
+      ],
+      "timeouts": 0,
+      "wall_ns": 15532151200
+    },
+    "R1_NEUTRAL": {
+      "capped_mean": 3.90625,
+      "cpu_ns": 15671875000,
+      "misses": 102,
+      "rows": 192,
+      "solves": [
+        18,
+        36,
+        66,
+        90
+      ],
+      "timeouts": 0,
+      "wall_ns": 15637891400
+    }
+  },
+  "trace_receipts": "First occurrence of each public verifier receipt includes its full canonical body, reproduced after scoring and checked against the budgeted receipt digest. Later references share that digest."
+}
