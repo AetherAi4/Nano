@@ -1,0 +1,1323 @@
+{
+  "backend": {
+    "kind": "cpu"
+  },
+  "observations": {
+    "catalog_proof": {
+      "cpu_seconds": 1.53125,
+      "wall_seconds": 1.519110900000669
+    },
+    "enumeration": {
+      "cpu_seconds": 2.328125,
+      "process_peak_working_set_bytes": 47828992,
+      "wall_seconds": 2.3594490999821573
+    },
+    "platform": "win32",
+    "policies": {
+      "fixed_cost": {
+        "cpu_seconds": 3.265625,
+        "wall_seconds": 3.2942205000435933,
+        "wall_seconds_at_budgets": [
+          0.047803400084376335,
+          0.09914580010809004,
+          0.30241230002138764,
+          0.5994469000725076,
+          1.2254743000958115,
+          3.2942136001074687
+        ],
+        "wall_seconds_to_first_match": 0.10303990007378161,
+        "wall_seconds_to_optimality_proof": 0.10304610000457615
+      },
+      "identity": {
+        "cpu_seconds": 0.078125,
+        "wall_seconds": 0.08448359998874366,
+        "wall_seconds_at_budgets": [
+          0.0844785999506712
+        ],
+        "wall_seconds_to_first_match": 0.08446119993459433,
+        "wall_seconds_to_optimality_proof": 0.08446589997038245
+      },
+      "uniform_17": {
+        "cpu_seconds": 3.9375,
+        "wall_seconds": 3.9334120999556035,
+        "wall_seconds_at_budgets": [
+          0.15858899999875575,
+          0.2542102999286726,
+          0.5586548999417573,
+          0.9661157999653369,
+          1.7887148999143392,
+          3.9334062999114394
+        ],
+        "wall_seconds_to_first_match": 1.517090899986215,
+        "wall_seconds_to_optimality_proof": 3.933303799945861
+      },
+      "uniform_29": {
+        "cpu_seconds": 4.046875,
+        "wall_seconds": 4.047123900032602,
+        "wall_seconds_at_budgets": [
+          0.15402849996462464,
+          0.24141580006107688,
+          0.5667544000316411,
+          0.9795202000532299,
+          1.7682454000459984,
+          4.0471181999892
+        ],
+        "wall_seconds_to_first_match": 1.853775899973698,
+        "wall_seconds_to_optimality_proof": 4.043218099977821
+      },
+      "uniform_43": {
+        "cpu_seconds": 3.84375,
+        "wall_seconds": 3.8879222000250593,
+        "wall_seconds_at_budgets": [
+          0.15524639992509037,
+          0.24504279997199774,
+          0.5432004999602214,
+          0.9327365999342874,
+          1.7244001999497414,
+          3.887917199986987
+        ],
+        "wall_seconds_to_first_match": 3.301456099958159,
+        "wall_seconds_to_optimality_proof": 3.8795020999386907
+      },
+      "uniform_61": {
+        "cpu_seconds": 3.921875,
+        "wall_seconds": 3.914428499992937,
+        "wall_seconds_at_budgets": [
+          0.16465779999271035,
+          0.2556636000517756,
+          0.5562351000262424,
+          0.9518001000396907,
+          1.745570300030522,
+          3.9144239000743255
+        ],
+        "wall_seconds_to_first_match": 2.5278705999953672,
+        "wall_seconds_to_optimality_proof": 3.914021600037813
+      },
+      "uniform_97": {
+        "cpu_seconds": 3.859375,
+        "wall_seconds": 3.899306600098498,
+        "wall_seconds_at_budgets": [
+          0.15286550007294863,
+          0.24462570005562156,
+          0.5554311000742018,
+          0.9741376000456512,
+          1.756061700056307,
+          3.8992998000467196
+        ],
+        "wall_seconds_to_first_match": 1.409791300073266,
+        "wall_seconds_to_optimality_proof": 3.8779413000447676
+      }
+    },
+    "python": "3.13.5",
+    "timeout_seconds_per_policy": null
+  },
+  "result": {
+    "catalog": {
+      "digest": "sha256:c2a624a289e07d1a02abf41a4f3c0b70f8374c819f3cbba7e20822431f0d849e",
+      "layers": [
+        {
+          "cost": 0,
+          "duplicates": 0,
+          "layer_digest": "sha256:5474ed11ed33173f19112c31bf7a8f49eb7a51cf44b278283bc07a180123fd03",
+          "new_tables": 1,
+          "proposals": 1
+        },
+        {
+          "cost": 1,
+          "duplicates": 0,
+          "layer_digest": "sha256:6ca848d0f43ef04d1e3960e4817be0c3ab9ba168b184e5a0b74189add8b51415",
+          "new_tables": 12,
+          "proposals": 12
+        },
+        {
+          "cost": 2,
+          "duplicates": 42,
+          "layer_digest": "sha256:4d6442d7a84d461d50e0f1a4aab97af281e832e45201518b0acfa615045b2506",
+          "new_tables": 102,
+          "proposals": 144
+        },
+        {
+          "cost": 3,
+          "duplicates": 599,
+          "layer_digest": "sha256:16055d7fb48f5c4bcde36ced05f4947ac2fe6cbd32350212685be9c8859003ba",
+          "new_tables": 625,
+          "proposals": 1224
+        },
+        {
+          "cost": 4,
+          "duplicates": 4720,
+          "layer_digest": "sha256:116748146adc98dea073b4d4fc55989f70828d45d2b68e311e0756e1a86480dc",
+          "new_tables": 2780,
+          "proposals": 7500
+        },
+        {
+          "cost": 5,
+          "duplicates": 24439,
+          "layer_digest": "sha256:9938c1c57fea4200268b0723c3decd524f5fd70e34469dd0964bbf489ef159cc",
+          "new_tables": 8921,
+          "proposals": 33360
+        },
+        {
+          "cost": 6,
+          "duplicates": 90003,
+          "layer_digest": "sha256:5bbe602213d3db191555e3405166ad650280d19960abfe6c16dd2de2de16dc0e",
+          "new_tables": 17049,
+          "proposals": 107052
+        },
+        {
+          "cost": 7,
+          "duplicates": 194335,
+          "layer_digest": "sha256:0e9dbb9a87a660d92b4e49b286e973d7c3d444c18a85c27b0172a8853abe33dd",
+          "new_tables": 10253,
+          "proposals": 204588
+        },
+        {
+          "cost": 8,
+          "duplicates": 122459,
+          "layer_digest": "sha256:16bddb28bb2cdfeb08f32cf15c3a1ecdb7f490f032dc39b61ab9b45d4b8a9ca0",
+          "new_tables": 577,
+          "proposals": 123036
+        }
+      ],
+      "nonaffine_witness": [
+        2,
+        4
+      ],
+      "size": 40320,
+      "solutions": {
+        "identity": {
+          "cost": 0,
+          "depth": 0,
+          "gates": [],
+          "id": "sha256:340cb0b031ece1617ccc265ebaba78fb00f39a1fa6b921355d34ab1cc9c9dab6",
+          "table": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "nonaffine": {
+          "cost": 4,
+          "depth": 3,
+          "gates": [
+            [
+              "X",
+              0
+            ],
+            [
+              "CX",
+              2,
+              1
+            ],
+            [
+              "CCX",
+              1,
+              2,
+              0
+            ],
+            [
+              "CX",
+              1,
+              2
+            ]
+          ],
+          "id": "sha256:a9d4ae9cfa997cd2a035790086e40d13ea8bd15591dd536adfc0c973d4cb9bb8",
+          "table": [
+            1,
+            0,
+            7,
+            6,
+            2,
+            3,
+            5,
+            4
+          ]
+        }
+      },
+      "unpruned_cross_check": [
+        {
+          "cost": 0,
+          "exact_length_distinct": 1,
+          "new_tables": 1,
+          "sequences": 1
+        },
+        {
+          "cost": 1,
+          "exact_length_distinct": 12,
+          "new_tables": 12,
+          "sequences": 12
+        },
+        {
+          "cost": 2,
+          "exact_length_distinct": 103,
+          "new_tables": 102,
+          "sequences": 144
+        },
+        {
+          "cost": 3,
+          "exact_length_distinct": 712,
+          "new_tables": 625,
+          "sequences": 1728
+        }
+      ]
+    },
+    "conventions": {
+      "ancillas": 0,
+      "cost": "one per gate",
+      "ddt": "maximum count across a=1..7 and b=0..7, over all eight inputs",
+      "depth": "earliest layer respecting prior gates on every shared wire",
+      "gates": "X(target), CX(control,target), CCX(control,control,target)",
+      "input_order": "integers 0 through 7, wire i has weight 2**i",
+      "max_gates": 8,
+      "sbox_stream": "10 bytes per row: eight outputs, DDT maximum, Walsh amplitude",
+      "walsh": "max over u,v=1..7 of |sum_x (-1)^(u dot x xor v dot S(x))|",
+      "walsh_units": "raw amplitude; maximum absolute correlation is amplitude / 8"
+    },
+    "corruption_controls": [
+      {
+        "control": "reversed_wires",
+        "reason": "TRUTH_TABLE_MISMATCH",
+        "status": "REFUSED"
+      },
+      {
+        "control": "corrupted_circuit",
+        "reason": "TRUTH_TABLE_MISMATCH",
+        "status": "REFUSED"
+      },
+      {
+        "control": "non_permutation",
+        "reason": "NON_PERMUTATION",
+        "status": "REFUSED"
+      },
+      {
+        "control": "altered_metric",
+        "reason": "METRIC_MISMATCH",
+        "status": "REFUSED"
+      }
+    ],
+    "fixtures": {
+      "identity": {
+        "metrics": [
+          8,
+          8
+        ],
+        "table": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "nonlinear": {
+        "metrics": [
+          2,
+          4
+        ],
+        "table": [
+          0,
+          1,
+          2,
+          4,
+          3,
+          6,
+          7,
+          5
+        ]
+      }
+    },
+    "policies": {
+      "fixed_cost": {
+        "budgets": [
+          {
+            "budget": 128,
+            "checker_calls": 128,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 3,
+            "lowest_unresolved_cost_layer": 3,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:04bd2eff269ceee3de871d702b24b8ddaa6d514eeee615cc40122400ca3ab29e",
+            "trials": 128
+          },
+          {
+            "budget": 1024,
+            "checker_calls": 1024,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 4,
+            "lowest_unresolved_cost_layer": 4,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:87c7a4f780f116ff1a9bc57536de14b54ae8da09bc406ba8f6e8ea40831ff9b4",
+            "trials": 1024
+          },
+          {
+            "budget": 4096,
+            "checker_calls": 4096,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": {
+              "cost": 4,
+              "depth": 3,
+              "gates": [
+                [
+                  "X",
+                  0
+                ],
+                [
+                  "CX",
+                  2,
+                  1
+                ],
+                [
+                  "CCX",
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  "CX",
+                  1,
+                  2
+                ]
+              ],
+              "id": "sha256:a9d4ae9cfa997cd2a035790086e40d13ea8bd15591dd536adfc0c973d4cb9bb8",
+              "table": [
+                1,
+                0,
+                7,
+                6,
+                2,
+                3,
+                5,
+                4
+              ]
+            },
+            "lowest_unexhausted_cost_layer": 5,
+            "lowest_unresolved_cost_layer": null,
+            "proven_minimum_gate_count": true,
+            "trace_digest": "sha256:a02cf28d81488fd0b2bbde4d6d5b035210669370a220eb257b016d7bf2dfe68e",
+            "trials": 4096
+          },
+          {
+            "budget": 8192,
+            "checker_calls": 8192,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": {
+              "cost": 4,
+              "depth": 3,
+              "gates": [
+                [
+                  "X",
+                  0
+                ],
+                [
+                  "CX",
+                  2,
+                  1
+                ],
+                [
+                  "CCX",
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  "CX",
+                  1,
+                  2
+                ]
+              ],
+              "id": "sha256:a9d4ae9cfa997cd2a035790086e40d13ea8bd15591dd536adfc0c973d4cb9bb8",
+              "table": [
+                1,
+                0,
+                7,
+                6,
+                2,
+                3,
+                5,
+                4
+              ]
+            },
+            "lowest_unexhausted_cost_layer": 5,
+            "lowest_unresolved_cost_layer": null,
+            "proven_minimum_gate_count": true,
+            "trace_digest": "sha256:2b8bac8ddfa285d54974896f32ab0888489af08848483feff084df41ec4b92b8",
+            "trials": 8192
+          },
+          {
+            "budget": 16384,
+            "checker_calls": 16384,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": {
+              "cost": 4,
+              "depth": 3,
+              "gates": [
+                [
+                  "X",
+                  0
+                ],
+                [
+                  "CX",
+                  2,
+                  1
+                ],
+                [
+                  "CCX",
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  "CX",
+                  1,
+                  2
+                ]
+              ],
+              "id": "sha256:a9d4ae9cfa997cd2a035790086e40d13ea8bd15591dd536adfc0c973d4cb9bb8",
+              "table": [
+                1,
+                0,
+                7,
+                6,
+                2,
+                3,
+                5,
+                4
+              ]
+            },
+            "lowest_unexhausted_cost_layer": 6,
+            "lowest_unresolved_cost_layer": null,
+            "proven_minimum_gate_count": true,
+            "trace_digest": "sha256:8d433edb101bbc941b99e15039c3a61acd154218a422fe60d48bb91045d0ca13",
+            "trials": 16384
+          },
+          {
+            "budget": 40320,
+            "checker_calls": 40320,
+            "duplicate_trials": 0,
+            "exhausted": true,
+            "incumbent": {
+              "cost": 4,
+              "depth": 3,
+              "gates": [
+                [
+                  "X",
+                  0
+                ],
+                [
+                  "CX",
+                  2,
+                  1
+                ],
+                [
+                  "CCX",
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  "CX",
+                  1,
+                  2
+                ]
+              ],
+              "id": "sha256:a9d4ae9cfa997cd2a035790086e40d13ea8bd15591dd536adfc0c973d4cb9bb8",
+              "table": [
+                1,
+                0,
+                7,
+                6,
+                2,
+                3,
+                5,
+                4
+              ]
+            },
+            "lowest_unexhausted_cost_layer": null,
+            "lowest_unresolved_cost_layer": null,
+            "proven_minimum_gate_count": true,
+            "trace_digest": "sha256:d9bd84a06e311407d4d2795c61b77d5c2be6656654b24b6900574eddfe0a66af",
+            "trials": 40320
+          }
+        ],
+        "requested_budgets": [
+          128,
+          1024,
+          4096,
+          8192,
+          16384,
+          40320
+        ],
+        "status": "COMPLETED",
+        "target": "nonaffine",
+        "trials_to_first_match": 1031,
+        "trials_to_optimality_proof": 1031
+      },
+      "identity": {
+        "budgets": [
+          {
+            "budget": 1,
+            "checker_calls": 1,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": {
+              "cost": 0,
+              "depth": 0,
+              "gates": [],
+              "id": "sha256:340cb0b031ece1617ccc265ebaba78fb00f39a1fa6b921355d34ab1cc9c9dab6",
+              "table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "lowest_unexhausted_cost_layer": 1,
+            "lowest_unresolved_cost_layer": null,
+            "proven_minimum_gate_count": true,
+            "trace_digest": "sha256:96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "trials": 1
+          }
+        ],
+        "requested_budgets": [
+          1
+        ],
+        "status": "COMPLETED",
+        "target": "identity",
+        "trials_to_first_match": 1,
+        "trials_to_optimality_proof": 1
+      },
+      "uniform_17": {
+        "budgets": [
+          {
+            "budget": 128,
+            "checker_calls": 128,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:6b5361db082a492198668b245ca53b9838948f41caf83f26c3d329ca6ea2b48b",
+            "trials": 128
+          },
+          {
+            "budget": 1024,
+            "checker_calls": 1024,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:d0e1bc82e7cec5db646fd71d8c751c21704306803a39bd376f1eb087f12548e5",
+            "trials": 1024
+          },
+          {
+            "budget": 4096,
+            "checker_calls": 4096,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:f740717f548444c029b7f332a119dd8fc0bea4a05c0bd10a8a3d73cbcaf0a262",
+            "trials": 4096
+          },
+          {
+            "budget": 8192,
+            "checker_calls": 8192,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:ee80c2e0becf991e6b5817d97d60017fead2fa0b012404e4101f913bb789398f",
+            "trials": 8192
+          },
+          {
+            "budget": 16384,
+            "checker_calls": 16384,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": {
+              "cost": 4,
+              "depth": 3,
+              "gates": [
+                [
+                  "X",
+                  0
+                ],
+                [
+                  "CX",
+                  2,
+                  1
+                ],
+                [
+                  "CCX",
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  "CX",
+                  1,
+                  2
+                ]
+              ],
+              "id": "sha256:a9d4ae9cfa997cd2a035790086e40d13ea8bd15591dd536adfc0c973d4cb9bb8",
+              "table": [
+                1,
+                0,
+                7,
+                6,
+                2,
+                3,
+                5,
+                4
+              ]
+            },
+            "lowest_unexhausted_cost_layer": 1,
+            "lowest_unresolved_cost_layer": 1,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:52dc200bd6565f8e0300e7aea372f0566e4d52d9be97c784bf4ad35e4c26682a",
+            "trials": 16384
+          },
+          {
+            "budget": 40320,
+            "checker_calls": 40320,
+            "duplicate_trials": 0,
+            "exhausted": true,
+            "incumbent": {
+              "cost": 4,
+              "depth": 3,
+              "gates": [
+                [
+                  "X",
+                  0
+                ],
+                [
+                  "CX",
+                  2,
+                  1
+                ],
+                [
+                  "CCX",
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  "CX",
+                  1,
+                  2
+                ]
+              ],
+              "id": "sha256:a9d4ae9cfa997cd2a035790086e40d13ea8bd15591dd536adfc0c973d4cb9bb8",
+              "table": [
+                1,
+                0,
+                7,
+                6,
+                2,
+                3,
+                5,
+                4
+              ]
+            },
+            "lowest_unexhausted_cost_layer": null,
+            "lowest_unresolved_cost_layer": null,
+            "proven_minimum_gate_count": true,
+            "trace_digest": "sha256:f97983de3ad90422e9d2808da17dd9122a539b5d3766bd6e4f1cb1f215fcc4d5",
+            "trials": 40320
+          }
+        ],
+        "requested_budgets": [
+          128,
+          1024,
+          4096,
+          8192,
+          16384,
+          40320
+        ],
+        "status": "COMPLETED",
+        "target": "nonaffine",
+        "trials_to_first_match": 13551,
+        "trials_to_optimality_proof": 40319
+      },
+      "uniform_29": {
+        "budgets": [
+          {
+            "budget": 128,
+            "checker_calls": 128,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:29c09d44563d89295253de202852d53725bd430ab87370af32315bf0274dea78",
+            "trials": 128
+          },
+          {
+            "budget": 1024,
+            "checker_calls": 1024,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:e7792db3abb8d7a7fb6f6e9d2f2ea8fa63e03548a374ee18c02b4347332061c5",
+            "trials": 1024
+          },
+          {
+            "budget": 4096,
+            "checker_calls": 4096,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:47aed6b03050c67502214c05230d515dd5e2b22ddad5f77ac4945ac71bc45ed2",
+            "trials": 4096
+          },
+          {
+            "budget": 8192,
+            "checker_calls": 8192,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:cc147e8815da93f20138cd4b2180006eb9aea465fd166a5d0c64ac871fd5efcf",
+            "trials": 8192
+          },
+          {
+            "budget": 16384,
+            "checker_calls": 16384,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:0c7f665ce97d2daca661e1d936b01bfac3299a196bcd41b1c2edd2767c3424db",
+            "trials": 16384
+          },
+          {
+            "budget": 40320,
+            "checker_calls": 40320,
+            "duplicate_trials": 0,
+            "exhausted": true,
+            "incumbent": {
+              "cost": 4,
+              "depth": 3,
+              "gates": [
+                [
+                  "X",
+                  0
+                ],
+                [
+                  "CX",
+                  2,
+                  1
+                ],
+                [
+                  "CCX",
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  "CX",
+                  1,
+                  2
+                ]
+              ],
+              "id": "sha256:a9d4ae9cfa997cd2a035790086e40d13ea8bd15591dd536adfc0c973d4cb9bb8",
+              "table": [
+                1,
+                0,
+                7,
+                6,
+                2,
+                3,
+                5,
+                4
+              ]
+            },
+            "lowest_unexhausted_cost_layer": null,
+            "lowest_unresolved_cost_layer": null,
+            "proven_minimum_gate_count": true,
+            "trace_digest": "sha256:b18fc5fb5d3d4607a864bb76fc73a65894eac1856ed8fc8ae51690ab666a2c0f",
+            "trials": 40320
+          }
+        ],
+        "requested_budgets": [
+          128,
+          1024,
+          4096,
+          8192,
+          16384,
+          40320
+        ],
+        "status": "COMPLETED",
+        "target": "nonaffine",
+        "trials_to_first_match": 17122,
+        "trials_to_optimality_proof": 40267
+      },
+      "uniform_43": {
+        "budgets": [
+          {
+            "budget": 128,
+            "checker_calls": 128,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:a0b942c543d1d596d27689da05337874f48261fd2cd27294c3e351c2cb75cb1c",
+            "trials": 128
+          },
+          {
+            "budget": 1024,
+            "checker_calls": 1024,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:bfee25805d0ee45b219bdd1f1c017da22e6f09905196c9200162ccbe3a5ce199",
+            "trials": 1024
+          },
+          {
+            "budget": 4096,
+            "checker_calls": 4096,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:59b0ef18b614dc036f1e2dc19b45fb48808f6cfa5bdb6408ea6caa27a3a3833e",
+            "trials": 4096
+          },
+          {
+            "budget": 8192,
+            "checker_calls": 8192,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 1,
+            "lowest_unresolved_cost_layer": 1,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:76eb1f0ee4c2efe1968c69e76f07bbf2c836d8e83b924bb73e6e2fdbbf6a49c7",
+            "trials": 8192
+          },
+          {
+            "budget": 16384,
+            "checker_calls": 16384,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 1,
+            "lowest_unresolved_cost_layer": 1,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:c31e92b9c020d824f61b12fc7b517861e88bedc349ecb24bebc5c8bb8970d103",
+            "trials": 16384
+          },
+          {
+            "budget": 40320,
+            "checker_calls": 40320,
+            "duplicate_trials": 0,
+            "exhausted": true,
+            "incumbent": {
+              "cost": 4,
+              "depth": 3,
+              "gates": [
+                [
+                  "X",
+                  0
+                ],
+                [
+                  "CX",
+                  2,
+                  1
+                ],
+                [
+                  "CCX",
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  "CX",
+                  1,
+                  2
+                ]
+              ],
+              "id": "sha256:a9d4ae9cfa997cd2a035790086e40d13ea8bd15591dd536adfc0c973d4cb9bb8",
+              "table": [
+                1,
+                0,
+                7,
+                6,
+                2,
+                3,
+                5,
+                4
+              ]
+            },
+            "lowest_unexhausted_cost_layer": null,
+            "lowest_unresolved_cost_layer": null,
+            "proven_minimum_gate_count": true,
+            "trace_digest": "sha256:d220d1f251fe650cb70b01d04481e91b755a0b48fc5a81d60d0a6eb4a795f299",
+            "trials": 40320
+          }
+        ],
+        "requested_budgets": [
+          128,
+          1024,
+          4096,
+          8192,
+          16384,
+          40320
+        ],
+        "status": "COMPLETED",
+        "target": "nonaffine",
+        "trials_to_first_match": 33478,
+        "trials_to_optimality_proof": 40205
+      },
+      "uniform_61": {
+        "budgets": [
+          {
+            "budget": 128,
+            "checker_calls": 128,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:36eb1ffec13e9cee3b1435dd246f9dbee39307a7875996cffcb4fedbd9338f23",
+            "trials": 128
+          },
+          {
+            "budget": 1024,
+            "checker_calls": 1024,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:168a3b10d2d55d96b0ecca61efe114b6d301598404d1ef8da4e99659a9624cbc",
+            "trials": 1024
+          },
+          {
+            "budget": 4096,
+            "checker_calls": 4096,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 1,
+            "lowest_unresolved_cost_layer": 1,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:ddde706e995998327cacd7870cafa3c9f04b0304052f9a0e164f320d1902865c",
+            "trials": 4096
+          },
+          {
+            "budget": 8192,
+            "checker_calls": 8192,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 1,
+            "lowest_unresolved_cost_layer": 1,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:fdeb1a4c9b6482957a10bc8db206b86d212383f964f162f384172d27d1ef23e4",
+            "trials": 8192
+          },
+          {
+            "budget": 16384,
+            "checker_calls": 16384,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 1,
+            "lowest_unresolved_cost_layer": 1,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:4c3294929018d09e48b59b28cac3ffb254adff01caee31f32b8cd12643a71360",
+            "trials": 16384
+          },
+          {
+            "budget": 40320,
+            "checker_calls": 40320,
+            "duplicate_trials": 0,
+            "exhausted": true,
+            "incumbent": {
+              "cost": 4,
+              "depth": 3,
+              "gates": [
+                [
+                  "X",
+                  0
+                ],
+                [
+                  "CX",
+                  2,
+                  1
+                ],
+                [
+                  "CCX",
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  "CX",
+                  1,
+                  2
+                ]
+              ],
+              "id": "sha256:a9d4ae9cfa997cd2a035790086e40d13ea8bd15591dd536adfc0c973d4cb9bb8",
+              "table": [
+                1,
+                0,
+                7,
+                6,
+                2,
+                3,
+                5,
+                4
+              ]
+            },
+            "lowest_unexhausted_cost_layer": null,
+            "lowest_unresolved_cost_layer": null,
+            "proven_minimum_gate_count": true,
+            "trace_digest": "sha256:431ae875b7de32478a8f8f66da51f59845d6d131794b79cad9d61d44466d85a1",
+            "trials": 40320
+          }
+        ],
+        "requested_budgets": [
+          128,
+          1024,
+          4096,
+          8192,
+          16384,
+          40320
+        ],
+        "status": "COMPLETED",
+        "target": "nonaffine",
+        "trials_to_first_match": 24810,
+        "trials_to_optimality_proof": 40315
+      },
+      "uniform_97": {
+        "budgets": [
+          {
+            "budget": 128,
+            "checker_calls": 128,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:ce5b3481b29242b7c59c1645956dc3789fb386217d12c3d4e1f4f6a890f97fe8",
+            "trials": 128
+          },
+          {
+            "budget": 1024,
+            "checker_calls": 1024,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:4ce9d8e31c888fc236d5be6fcb30dbbe295c64e5563b6e7cd75359a67c11437d",
+            "trials": 1024
+          },
+          {
+            "budget": 4096,
+            "checker_calls": 4096,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:f840eae7decbe3b205b57bbf02d28d9ffc8310efe15e52e0298c7a3828957af6",
+            "trials": 4096
+          },
+          {
+            "budget": 8192,
+            "checker_calls": 8192,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": null,
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:f0b5f819eff407cfe07468ba0b52fb69408b282c361167c3ed838ecf0f207bbd",
+            "trials": 8192
+          },
+          {
+            "budget": 16384,
+            "checker_calls": 16384,
+            "duplicate_trials": 0,
+            "exhausted": false,
+            "incumbent": {
+              "cost": 4,
+              "depth": 3,
+              "gates": [
+                [
+                  "X",
+                  0
+                ],
+                [
+                  "CX",
+                  2,
+                  1
+                ],
+                [
+                  "CCX",
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  "CX",
+                  1,
+                  2
+                ]
+              ],
+              "id": "sha256:a9d4ae9cfa997cd2a035790086e40d13ea8bd15591dd536adfc0c973d4cb9bb8",
+              "table": [
+                1,
+                0,
+                7,
+                6,
+                2,
+                3,
+                5,
+                4
+              ]
+            },
+            "lowest_unexhausted_cost_layer": 0,
+            "lowest_unresolved_cost_layer": 0,
+            "proven_minimum_gate_count": false,
+            "trace_digest": "sha256:a90027ea40b4d791135618b686f0417da084775dba1eaeb75650a7e9080f59ff",
+            "trials": 16384
+          },
+          {
+            "budget": 40320,
+            "checker_calls": 40320,
+            "duplicate_trials": 0,
+            "exhausted": true,
+            "incumbent": {
+              "cost": 4,
+              "depth": 3,
+              "gates": [
+                [
+                  "X",
+                  0
+                ],
+                [
+                  "CX",
+                  2,
+                  1
+                ],
+                [
+                  "CCX",
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  "CX",
+                  1,
+                  2
+                ]
+              ],
+              "id": "sha256:a9d4ae9cfa997cd2a035790086e40d13ea8bd15591dd536adfc0c973d4cb9bb8",
+              "table": [
+                1,
+                0,
+                7,
+                6,
+                2,
+                3,
+                5,
+                4
+              ]
+            },
+            "lowest_unexhausted_cost_layer": null,
+            "lowest_unresolved_cost_layer": null,
+            "proven_minimum_gate_count": true,
+            "trace_digest": "sha256:1b4cb91e01f3ac69672645ef0f2e2e7845cf9b1385ec4ca4f3be2955639a9873",
+            "trials": 40320
+          }
+        ],
+        "requested_budgets": [
+          128,
+          1024,
+          4096,
+          8192,
+          16384,
+          40320
+        ],
+        "status": "COMPLETED",
+        "target": "nonaffine",
+        "trials_to_first_match": 12764,
+        "trials_to_optimality_proof": 40087
+      }
+    },
+    "sboxes": {
+      "ddt": {
+        "2": 10752,
+        "4": 18816,
+        "8": 10752
+      },
+      "digest": "sha256:9766906ba99b914d73246cc2acd7484050a99b6dc9a1f10aab7f7f337e463412",
+      "joint": {
+        "2,4": 10752,
+        "4,8": 18816,
+        "8,8": 10752
+      },
+      "unique": 40320,
+      "visited": 40320,
+      "walsh": {
+        "4": 10752,
+        "8": 29568
+      }
+    }
+  },
+  "result_digest": "sha256:f7889e8f2f9a7ac3b17fd5204ecfaba006eedb566749d5baff4a60ebcf6d9d8d",
+  "schema": "nano.mathbench.receipt.v1"
+}

@@ -15,7 +15,6 @@ _GRAMMAR = files(__package__).joinpath("evidence_retraction_grammar.json").read_
 _CONTRACT = json.loads(_GRAMMAR)
 PREDICATES = tuple(_CONTRACT["predicates"])
 VERDICTS = tuple(_CONTRACT["result"])
-GRAMMAR_DIGEST = "sha256:" + sha256(_GRAMMAR).hexdigest()
 PROPOSALS = {"active": None, "withdrawn": "OBSERVE", "indeterminate": "PAUSE"}
 
 
@@ -25,6 +24,9 @@ def canonical_json(value):
 
 def digest(value):
     return "sha256:" + sha256(canonical_json(value).encode("ascii")).hexdigest()
+
+
+GRAMMAR_DIGEST = digest(_CONTRACT)
 
 
 @dataclass(frozen=True)
