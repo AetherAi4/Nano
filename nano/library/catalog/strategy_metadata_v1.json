@@ -3,7 +3,7 @@
   "type": "NanoStrategyCatalog",
   "schemaVersion": 1,
   "metadataVersion": "StrategyMetadataV1",
-  "strategyCount": 63,
+  "strategyCount": 64,
   "categoryCounts": {
     "event_volatility": 11,
     "mean_reversion": 8,
@@ -11,11 +11,11 @@
     "risk": 8,
     "trend": 9,
     "volatility": 5,
-    "volume": 4,
+    "volume": 5,
     "watchdog": 12
   },
   "irMaturityCounts": {
-    "baseline": 49,
+    "baseline": 50,
     "v1": 14
   },
   "strategies": [
@@ -1428,6 +1428,33 @@
       ],
       "sourcePath": "library/volatility/squeeze_release_expansion.nano",
       "irPath": "library/volatility/squeeze_release_expansion_ir.json"
+    },
+    {
+      "metadataVersion": "StrategyMetadataV1",
+      "id": "volume/mention_spike_halt",
+      "slug": "mention_spike_halt",
+      "name": "MentionSpikeHalt",
+      "category": "volume",
+      "irMaturity": "baseline",
+      "irVersion": "0.1.0",
+      "regime": "any. This is a control, not a directional hypothesis. It emits PAUSE and must never be promoted into the execution slot or counted as a setup.",
+      "conditions": "the host applies the pause to new entries in that one asset. Exits and risk controls stay armed.",
+      "invalidation": "the ratio falling back under 3 on a later day. The rule does not latch; whether a person must sign off before buying resumes is host policy.",
+      "shape": "1d, because the input is a daily count and changes once a day.",
+      "calibratedOn": "nothing. 3x and the 5-day baseline are conventions, not fitted values. They do not travel to assets mentioned a handful of times a day, where one extra post can triple the count.",
+      "nearestConfused": [
+        {
+          "slug": "volume_spike_confirmation",
+          "id": "volume/volume_spike_confirmation",
+          "distinction": "that treats a surge in traded volume as a reason to buy. This one counts how often the asset is talked about, says nothing about trades or price, and only ever stands aside."
+        }
+      ],
+      "provenance": null,
+      "requiredHostSignals": [
+        "MENTION_RATIO"
+      ],
+      "sourcePath": "library/volume/mention_spike_halt.nano",
+      "irPath": "library/volume/mention_spike_halt_ir.json"
     },
     {
       "metadataVersion": "StrategyMetadataV1",
