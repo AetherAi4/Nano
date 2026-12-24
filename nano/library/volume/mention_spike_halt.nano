@@ -1,0 +1,40 @@
+// Mention spike breaker: when an asset was mentioned three times as often as
+// usual, propose no new buying until a person has looked.
+// MENTION_RATIO = mentions of the traded asset on the latest complete UTC day
+// the host has, divided by the mean daily mentions of the same asset over the 5
+// days before that day. Unitless, nonnegative, 3 = three times the usual count.
+// The day being judged is never part of its own baseline and the unfinished
+// current day is never read. Counts may arrive late, so the judged day can be
+// older than yesterday. The host supplies the ratio and leaves it absent when
+// any of the 6 days is missing, the baseline is zero or the data is too old to
+// act on. One possible source is AssetFeed, see
+// examples/assetfeed_mention_spike.py.
+// REGIME: any. This is a control, not a directional hypothesis. It emits PAUSE
+// and must never be promoted into the execution slot or counted as a setup.
+// CONDITIONS: the host applies the pause to new entries in that one asset.
+// Exits and risk controls stay armed.
+// INVALIDATION: the ratio falling back under 3 on a later day. The rule does
+// not latch; whether a person must sign off before buying resumes is host
+// policy.
+// SHAPE: 1d, because the input is a daily count and changes once a day.
+// NOT volume_spike_confirmation: that treats a surge in traded volume as a
+// reason to buy. This one counts how often the asset is talked about, says
+// nothing about trades or price, and only ever stands aside.
+// CALIBRATED ON: nothing. 3x and the 5-day baseline are conventions, not fitted
+// values. They do not travel to assets mentioned a handful of times a day, where
+// one extra post can triple the count.
+strategy MentionSpikeHalt {
+
+    agent RiskDesk
+
+    every 1d {
+
+        if MENTION_RATIO(5) >= 3 {
+
+            pause()
+
+        }
+
+    }
+
+}

@@ -396,6 +396,20 @@ def test_volume_spike_requires_both_conditions():
     assert result.intents[0].action == "BUY"
 
 
+def test_mention_spike_halt_pauses_at_three_times_the_usual_day():
+    graph = _load("volume/mention_spike_halt.nano")
+    assert [a.name for a in graph.agents] == ["RiskDesk"]
+    frame = MarketFrame(
+        timestamps=(0, 86400, 172800, 259200),
+        signals={"MENTION_RATIO": (2.99, 3.0, 7.5, 1.0)},
+    )
+    result = execute(graph, frame)
+    assert [(i.action, i.timestamp) for i in result.intents] == [
+        ("PAUSE", 86400),
+        ("PAUSE", 172800),
+    ]
+
+
 def test_max_drawdown_breaker_pauses_and_names_agent():
     graph = _load("risk/max_drawdown_breaker.nano")
     assert [a.name for a in graph.agents] == ["RiskDesk"]

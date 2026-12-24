@@ -99,8 +99,8 @@ def test_checked_in_catalog_is_byte_identical_and_counts_the_landed_corpus():
     assert first.startswith("{\n\n")
     assert first.endswith("}\n")
     assert catalog_path(LIBRARY).read_bytes() == first.encode("utf-8")
-    assert document["strategyCount"] == 63
-    assert document["irMaturityCounts"] == {"baseline": 49, "v1": 14}
+    assert document["strategyCount"] == 64
+    assert document["irMaturityCounts"] == {"baseline": 50, "v1": 14}
     assert document["categoryCounts"] == {
         "event_volatility": 11,
         "mean_reversion": 8,
@@ -108,7 +108,7 @@ def test_checked_in_catalog_is_byte_identical_and_counts_the_landed_corpus():
         "risk": 8,
         "trend": 9,
         "volatility": 5,
-        "volume": 4,
+        "volume": 5,
         "watchdog": 12,
     }
     assert catalog_diagnostics(LIBRARY) == ()
@@ -121,7 +121,7 @@ def test_ids_slugs_and_serialized_order_are_stable_and_unambiguous():
     slugs = [row["slug"] for row in rows]
 
     assert ids == sorted(ids)
-    assert len(ids) == len(set(ids)) == len(set(slugs)) == 63
+    assert len(ids) == len(set(ids)) == len(set(slugs)) == 64
     assert all(row["metadataVersion"] == "StrategyMetadataV1" for row in rows)
 
 
